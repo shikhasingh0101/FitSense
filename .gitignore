@@ -1,0 +1,1 @@
+.venv/\n__pycache__/\n.ipynb_checkpoints/\ndata/*\n!data/.gitkeep\nartifacts/models/*\nartifacts/figures/*\nartifacts/reports/*\n

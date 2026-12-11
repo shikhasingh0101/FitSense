@@ -1,0 +1,2 @@
+selected_components,mean_cv_accuracy,std_cv_accuracy,final_test_accuracy,original_features
+400,0.9334736163755298,0.03687780720584406,0.9602986087546658,561

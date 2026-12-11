@@ -1,0 +1,17 @@
+{
+  "Linear SVM": {
+    "accuracy": 0.9613165931455717,
+    "macro_f1": 0.9619106248171878,
+    "inference_ms_per_window": 0.009193195312562352
+  },
+  "RBF SVM": {
+    "accuracy": 0.9541907024092298,
+    "macro_f1": 0.9532663313587092,
+    "inference_ms_per_window": 0.381516765624923
+  },
+  "Neural Network (MLP)": {
+    "accuracy": 0.9423142178486597,
+    "macro_f1": 0.9423259442440123,
+    "inference_ms_per_window": 0.009976890623875079
+  }
+}
