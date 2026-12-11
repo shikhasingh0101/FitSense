@@ -804,6 +804,7 @@ elif page == "Try a Prediction":
     )
 
 
+
 # --------------------------------------------------
 # PRIVACY AND ETHICS
 # --------------------------------------------------
@@ -812,41 +813,98 @@ elif page == "Privacy & Ethics":
 
     st.header("Privacy & Ethics")
 
-    cols = st.columns(3)
+    st.write(
+        "FitSense follows privacy-conscious design principles "
+        "for responsible Human Activity Recognition."
+    )
 
-    for c, heading, description in zip(
-        cols,
-        [
-            "Consent",
-            "Minimise",
-            "Limit purpose"
-        ],
-        [
-            "Opt in clearly and withdraw any time.",
-            "Prefer on-device processing and activity summaries.",
-            "No employer/insurer surveillance or profiling."
-        ]
-    ):
+    st.subheader("Core Privacy Principles")
 
-        c.markdown(
-            f"""
-            <div class="tile">
-                <strong style="font-size:20px">{heading}</strong>
-                <span>{description}</span>
-            </div>
-            """,
-            unsafe_allow_html=True
+    col1, col2 = st.columns(2)
+
+    with col1:
+        st.markdown("### Consent")
+        st.write(
+            "A real-world application should clearly explain sensor-data "
+            "collection, obtain appropriate permission and allow users "
+            "to withdraw consent where applicable."
         )
 
-    st.markdown("### Risks and safeguards")
+        st.markdown("### Data Minimisation")
+        st.write(
+            "Collect only information necessary for activity recognition. "
+            "Prefer on-device processing and activity summaries instead "
+            "of retaining unnecessary raw sensor records."
+        )
+
+    with col2:
+        st.markdown("### Purpose Limitation")
+        st.write(
+            "Use activity information only for clearly communicated "
+            "purposes. Do not use individual activity records for employer "
+            "surveillance, insurance profiling or discriminatory decisions."
+        )
+
+        st.markdown("### Transparency")
+        st.write(
+            "Explain what data is processed, how activity predictions "
+            "are generated, their limitations and how information is handled."
+        )
+
+    st.divider()
+
+    st.subheader("Risks and Safeguards")
 
     st.markdown("""
-    - **Inference risk:** Routines and inactivity may be inferred from continuous movement.
-    - **Function creep:** Employers or insurers could seek data for productivity, eligibility or premium decisions. Prohibit access technically and contractually.
-    - **GDPR principles:** Transparency, lawful basis, purpose limitation, data minimisation, storage limitation, security and data-subject rights.
-    - **Security:** Encryption, least privilege, access logs and deletion schedules.
+    - **Inference Risk:** Continuous movement patterns may reveal daily
+      routines, sleep-related behaviour and periods of inactivity.
+
+    - **Function Creep:** Employers or insurers could seek activity data
+      for productivity monitoring, eligibility assessments or premium
+      decisions. Restrict access technically and through appropriate
+      policies and agreements.
+
+    - **Prediction Risk:** Activity classifications can be incorrect,
+      especially for similar activities such as sitting and standing.
+      Predictions should not be treated as medical conclusions.
+
+    - **GDPR Principles:** Apply relevant principles such as lawfulness,
+      fairness, transparency, purpose limitation, data minimisation,
+      storage limitation, security and accountability. Respect applicable
+      data-subject rights.
+
+    - **Security:** A real-world deployment should use appropriate
+      encryption, least-privilege access controls, access logging,
+      secure transmission and defined deletion schedules.
     """)
 
+    st.divider()
+
+    st.subheader("Current Prototype Limitations")
+
     st.info(
-        "See docs/PRIVACY_NOTICE.md for the one-page user notice."
+        "FitSense uses prepared UCI HAR observations containing "
+        "561 engineered features. It does not directly collect live "
+        "sensor data from a user's smartphone or fitness band."
     )
+
+    st.caption(
+        "The security measures and safeguards described above are "
+        "recommendations for a future real-world deployment, not claims "
+        "that all these controls are currently implemented."
+    )
+
+    st.divider()
+
+    st.subheader("Full Privacy Notice")
+
+    privacy_path = ROOT / "docs" / "PRIVACY_NOTICE.md"
+
+    if privacy_path.exists():
+        with st.expander("Read Complete Privacy Notice"):
+            privacy_text = privacy_path.read_text(encoding="utf-8")
+            st.markdown(privacy_text)
+    else:
+        st.warning(
+            "PRIVACY_NOTICE.md not found inside the docs folder."
+        )
